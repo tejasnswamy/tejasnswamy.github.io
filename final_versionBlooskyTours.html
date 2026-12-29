@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Bloosky Tours · Dream. Explore. Experience.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================================
+       RESET & LOGO THEME TOKENS (Orange + Royal Purple)
+       ========================================================= */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      /* Bloosky Logo Purple Theme */
+      --purple-950: #240d52;
+      --purple-900: #34127a;
+      --purple-800: #4819a8;
+      --purple-700: #5b22d6;
+      --purple-600: #6b2cff;
+      --purple-500: #8a56ff;
+      --purple-100: #f1ebff;
+      --purple-50: #faf7ff;
+
+      /* Bloosky Logo Orange Theme */
+      --orange-600: #e05500;
+      --orange-500: #ff6a00;
+      --orange-400: #ff9248;
+      --orange-100: #fff2e8;
+
+      /* Neutral / Page Tokens */
+      --tile-bg: #ffffff;
+      --tile-border: #e9e1fa;
+      --page-bg: #faf7ff;
+      --ink: #1c1138;
+      --muted: #62567d;
+      --bullet: #ff6a00;
+
+      /* Status Colors */
+      --green-bg: #e8f7ee;
+      --green-text: #0e6830;
+      --green-border: #bce6cc;
+
+      --amber-bg: #fff4e6;
+      --amber-text: #a65100;
+      --amber-border: #ffd6ad;
+
+      --radius-card: 20px;
+      --radius-pill: 999px;
+      --pad-x: clamp(1rem, 3.5vw, 2.6rem);
+      --max-w: 1320px;
+
+      --shadow-card: 0 8px 24px rgba(52, 18, 122, 0.08);
+      --shadow-hover: 0 22px 42px -14px rgba(107, 44, 255, 0.25);
+      --shadow-orange: 0 10px 24px -6px rgba(255, 106, 0, 0.50);
+      --shadow-purple: 0 12px 26px -8px rgba(107, 44, 255, 0.42);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(1000px 460px at 92% -8%, rgba(107, 44, 255, 0.12), transparent 60%),
+        radial-gradient(820px 380px at -8% 22%, rgba(255, 106, 0, 0.11), transparent 60%),
+        var(--page-bg);
+      color: var(--ink);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img, svg { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    h1, h2, h3, .section-head h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: var(--pad-x);
+    }
+
+    /* =========================================================
+       ANIMATIONS (Preserved)
+       ========================================================= */
+    @keyframes flyAcross {
+      0%, 100% { transform: translate(0, 0) rotate(-8deg); }
+      50% { transform: translate(-10px, -8px) rotate(4deg); }
+    }
+    @keyframes pulseOrange {
+      0% { box-shadow: 0 0 0 0 rgba(255, 106, 0, .55); }
+      70% { box-shadow: 0 0 0 14px rgba(255, 106, 0, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 106, 0, 0); }
+    }
+    @keyframes pulsePhone {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.025); }
+    }
+    @keyframes heroDrift {
+      from { transform: scale(1); }
+      to { transform: scale(1.09); }
+    }
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================
+       TOP RIBBON (Purple + Orange Logo Gradient)
+       ========================================================= */
+    .ribbon {
+      background: linear-gradient(90deg, #34127a 0%, #6b2cff 50%, #ff6a00 100%);
+      color: #fff;
+      font-size: clamp(0.78rem, 2vw, 0.92rem);
+      padding: 0.72rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .ribbon .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.45rem 2rem;
+      text-align: center;
+    }
+    .ribbon-call {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .ribbon-call strong {
+      color: #ffe08a;
+      font-weight: 900;
+      font-size: clamp(1.05rem, 2.8vw, 1.32rem);
+      letter-spacing: 0.02em;
+      text-shadow: 0 0 14px rgba(255, 224, 138, 0.45);
+    }
+
+    /* =========================================================
+       NAVBAR
+       ========================================================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid rgba(107, 44, 255, 0.12);
+      box-shadow: 0 4px 18px rgba(52, 18, 122, 0.07);
+    }
+
+    .navbar .container {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      padding-block: 0.45rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .brand-logo-wrap {
+      width: clamp(48px, 7.5vw, 64px);
+      height: clamp(48px, 7.5vw, 64px);
+      border-radius: 50%;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 3px 12px rgba(107, 44, 255, 0.18), 0 0 0 2px rgba(255, 106, 0, 0.45);
+      flex-shrink: 0;
+    }
+    .brand-logo-wrap svg { width: 94%; height: auto; }
+
+    .brand-text strong {
+      display: block;
+      font-size: clamp(1.12rem, 3vw, 1.45rem);
+      font-weight: 900;
+      color: #4819a8;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+    .brand-text span {
+      display: block;
+      font-size: clamp(0.56rem, 1.7vw, 0.68rem);
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--orange-500);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(0.5rem, 1.6vw, 1.3rem);
+      font-size: clamp(0.78rem, 2vw, 0.92rem);
+      font-weight: 700;
+      color: #2c175c;
+    }
+    .nav-links a:not(.nav-cta):not(.insta-btn):hover {
+      color: var(--orange-500);
+    }
+    .nav-links .desk { display: none; }
+    @media (min-width: 920px) { .nav-links .desk { display: inline; } }
+
+    .insta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      color: #fff !important;
+      padding: 0.55rem 0.95rem;
+      border-radius: var(--radius-pill);
+      font-weight: 800;
+      font-size: clamp(0.74rem, 1.9vw, 0.84rem);
+      box-shadow: 0 8px 18px -6px rgba(220, 39, 67, 0.45);
+      transition: transform .2s ease;
+      white-space: nowrap;
+    }
+    .insta-btn:hover { transform: translateY(-2px); }
+
+    .nav-phones {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: linear-gradient(135deg, #ff6a00 0%, #ff9248 100%);
+      color: #fff !important;
+      padding: 0.62rem 1.05rem;
+      border-radius: var(--radius-pill);
+      font-weight: 900;
+      font-size: clamp(0.78rem, 2vw, 0.92rem);
+      white-space: nowrap;
+      box-shadow: var(--shadow-orange);
+      transition: transform .2s ease, filter .2s ease;
+      animation: pulseOrange 2.4s infinite;
+    }
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+    .nav-cta .desk-num { display: none; }
+    @media (min-width: 1180px) { .nav-cta .desk-num { display: inline; } }
+
+    /* =========================================================
+       HERO (Vibrant Purple + Orange Sunset Beach Glow)
+       ========================================================= */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 610px;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(100deg, rgba(36, 13, 82, 0.93) 0%, rgba(72, 25, 168, 0.78) 50%, rgba(255, 106, 0, 0.42) 100%),
+        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2000&q=85')
+        center/cover no-repeat;
+      color: #fff;
+      padding: clamp(3rem, 8vw, 5.8rem) 0 clamp(3.6rem, 9vw, 6.8rem);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: inherit;
+      background-size: cover;
+      background-position: center;
+      z-index: 0;
+      animation: heroDrift 24s ease-in-out infinite alternate;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -1px;
+      height: 36px;
+      background: var(--page-bg);
+      clip-path: polygon(0 100%, 100% 100%, 100% 0, 72% 48%, 50% 16%, 28% 52%, 0 8%);
+      z-index: 1;
+    }
+
+    .hero-plane {
+      position: absolute;
+      right: 6%;
+      top: 22%;
+      font-size: clamp(2.2rem, 5.5vw, 4rem);
+      color: #ffb36b;
+      filter: drop-shadow(0 6px 14px rgba(0,0,0,0.35));
+      animation: flyAcross 4.5s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+      animation: riseIn .9s both;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255, 106, 0, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+      font-size: clamp(0.68rem, 1.9vw, 0.78rem);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.42rem 1rem;
+      border-radius: var(--radius-pill);
+      margin-bottom: 1.1rem;
+      box-shadow: var(--shadow-orange);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 6.2vw, 4.6rem);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      margin-bottom: 1rem;
+      color: #fff;
+    }
+    .hero h1 .grad {
+      background: linear-gradient(90deg, #ffb36b 0%, #ff6a00 48%, #d4b8ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-rotator-line {
+      font-size: clamp(1rem, 2.5vw, 1.22rem);
+      font-weight: 600;
+      color: #f7efff;
+      margin-bottom: 0.65rem;
+    }
+    .hero-destination {
+      display: inline-block;
+      min-width: 8ch;
+      color: #ffb36b;
+      font-weight: 800;
+    }
+
+    .hero p {
+      font-size: clamp(0.94rem, 2.3vw, 1.1rem);
+      line-height: 1.8;
+      color: rgba(255,255,255,0.92);
+      max-width: 60ch;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      font-weight: 800;
+      font-size: clamp(0.85rem, 2.2vw, 0.98rem);
+      padding: clamp(0.78rem, 2vw, 0.92rem) clamp(1.4rem, 3.2vw, 1.85rem);
+      border-radius: var(--radius-pill);
+      transition: transform .22s ease, filter .22s ease;
+      cursor: pointer;
+    }
+    .btn-orange {
+      background: linear-gradient(135deg, #ff6a00, #ff9443);
+      color: #fff;
+      box-shadow: var(--shadow-orange);
+    }
+    .btn-orange:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .btn-outline-white {
+      border: 1.5px solid rgba(255,255,255,0.72);
+      color: #fff;
+      background: rgba(107, 44, 255, 0.22);
+      backdrop-filter: blur(8px);
+    }
+    .btn-outline-white:hover { background: #fff; color: var(--purple-900); }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      max-width: 480px;
+    }
+    .hero-stat {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      backdrop-filter: blur(8px);
+      border-radius: 16px;
+      padding: 0.75rem 0.6rem;
+      text-align: center;
+    }
+    .hero-stat strong {
+      display: block;
+      font-size: clamp(1.05rem, 3vw, 1.35rem);
+      font-weight: 900;
+      color: #ffb36b;
+      line-height: 1.15;
+    }
+    .hero-stat span {
+      font-size: clamp(0.64rem, 1.8vw, 0.76rem);
+      color: rgba(255,255,255,0.88);
+    }
+
+    /* =========================================================
+       BIG PHONE BANNER (Rich Purple + Orange Glow)
+       ========================================================= */
+    .phone-banner-wrap { margin-bottom: 1.6rem; }
+    .phone-banner {
+      background:
+        radial-gradient(420px 220px at 85% 20%, rgba(255, 106, 0, 0.42), transparent 70%),
+        linear-gradient(125deg, #240d52 0%, #4819a8 55%, #6b2cff 100%);
+      border-radius: 24px;
+      padding: clamp(1.35rem, 3.8vw, 2.2rem);
+      color: #fff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2rem;
+      box-shadow: 0 22px 44px -16px rgba(52, 18, 122, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+    .phone-banner::after {
+      content: "✈";
+      position: absolute;
+      right: 18px;
+      bottom: -28px;
+      font-size: 8.5rem;
+      opacity: 0.11;
+      transform: rotate(-14deg);
+      pointer-events: none;
+    }
+    .phone-banner-left {
+      position: relative;
+      z-index: 2;
+      max-width: 460px;
+    }
+    .phone-banner-left small {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: #ffb36b;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-size: clamp(0.68rem, 1.9vw, 0.78rem);
+      margin-bottom: 0.35rem;
+    }
+    .phone-banner-left h3 {
+      font-size: clamp(1.35rem, 3.8vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 0.35rem;
+    }
+    .phone-banner-left p {
+      font-size: clamp(0.84rem, 2.1vw, 0.95rem);
+      color: rgba(255,255,255,0.88);
+    }
+
+    .phone-links {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .big-phone-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: linear-gradient(135deg, #ff6a00 0%, #ff9443 100%);
+      color: #fff;
+      padding: clamp(0.82rem, 2.2vw, 1.05rem) clamp(1.4rem, 3.5vw, 2rem);
+      border-radius: var(--radius-pill);
+      font-weight: 900;
+      font-size: clamp(1.28rem, 3.6vw, 1.85rem);
+      letter-spacing: 0.02em;
+      box-shadow: 0 12px 26px -6px rgba(255, 106, 0, 0.58);
+      border: 2px solid rgba(255, 255, 255, 0.38);
+      transition: transform .22s ease, filter .22s ease;
+      animation: pulsePhone 2.2s ease-in-out infinite;
+      white-space: nowrap;
+    }
+    .big-phone-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      filter: brightness(1.06);
+    }
+    .big-phone-btn .phone-icon {
+      font-size: clamp(1.2rem, 3vw, 1.5rem);
+      flex-shrink: 0;
+    }
+
+    /* =========================================================
+       PACKAGES SECTION & TILES
+       ========================================================= */
+    .section { padding: clamp(3.2rem, 6.5vw, 5.6rem) 0; }
+    .section-head { margin-bottom: clamp(1.1rem, 2.8vw, 1.7rem); }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: clamp(0.68rem, 1.8vw, 0.78rem);
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--orange-500);
+      margin-bottom: 0.35rem;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 20px; height: 2.5px;
+      background: linear-gradient(90deg, #6b2cff, #ff6a00);
+      border-radius: 4px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.55rem, 4vw, 2.35rem);
+      font-weight: 800;
+      color: var(--purple-900);
+      letter-spacing: -0.02em;
+    }
+    .section-head p {
+      font-size: clamp(0.84rem, 2vw, 0.96rem);
+      color: var(--muted);
+      margin-top: 0.35rem;
+      max-width: 65ch;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.5rem;
+    }
+    .filter-btn {
+      background: #fff;
+      border: 1.5px solid var(--tile-border);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: clamp(0.74rem, 1.9vw, 0.84rem);
+      font-weight: 700;
+      padding: 0.48rem 1rem;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: .2s ease;
+    }
+    .filter-btn:hover {
+      border-color: var(--purple-600);
+      color: var(--purple-700);
+    }
+    .filter-btn.active {
+      background: linear-gradient(135deg, #6b2cff, #8a56ff);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: var(--shadow-purple);
+    }
+
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 295px), 1fr));
+      gap: clamp(1rem, 2.2vw, 1.5rem);
+    }
+
+    .pkg-card {
+      background: var(--tile-bg);
+      border-radius: var(--radius-card);
+      border: 1.5px solid var(--tile-border);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, border-color .35s;
+    }
+    .pkg-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+      border-color: #b79cff;
+    }
+    .pkg-card.hide { display: none; }
+
+    .pkg-card.best-seller {
+      border-color: #ffc299;
+      box-shadow: 0 12px 28px -8px rgba(255, 106, 0, 0.25);
+    }
+
+    .pkg-media {
+      height: 192px;
+      background-color: #d8cdf2;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      padding: 0.85rem;
+      display: flex;
+      align-items: flex-end;
+      transition: filter .35s ease;
+    }
+    .pkg-card:hover .pkg-media {
+      filter: saturate(1.12);
+    }
+    .pkg-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(36, 13, 82, 0.80) 0%, rgba(36, 13, 82, 0.10) 55%, transparent 100%);
+    }
+
+    .pkg-badge {
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(135deg, #ff6a00, #ff9248);
+      color: #fff;
+      font-size: clamp(0.66rem, 1.75vw, 0.74rem);
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.34rem 0.85rem;
+      border-radius: 6px;
+      box-shadow: 0 4px 10px rgba(255, 106, 0, 0.35);
+    }
+
+    .pkg-days {
+      position: absolute;
+      top: 0.85rem;
+      right: 0.85rem;
+      z-index: 2;
+      background: rgba(52, 18, 122, 0.88);
+      color: #ffb36b;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      letter-spacing: 0.03em;
+    }
+
+    /* Realistic Photography */
+    .m-malaysia-thailand {
+      background-image: linear-gradient(135deg, rgba(36,13,82,0.22), rgba(255,106,0,0.18)),
+        url('https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80');
+    }
+    .m-dubai {
+      background-image: linear-gradient(135deg, rgba(36,13,82,0.22), rgba(255,106,0,0.15)),
+        url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80');
+    }
+    .m-klsg {
+      background-image: linear-gradient(135deg, rgba(36,13,82,0.22), rgba(255,106,0,0.15)),
+        url('https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=900&q=80');
+    }
+    .m-malaysia {
+      background-image: linear-gradient(135deg, rgba(36,13,82,0.22), rgba(255,106,0,0.15)),
+        url('https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=900&q=80');
+    }
+    .m-bali {
+      background-image: linear-gradient(135deg, rgba(36,13,82,0.22), rgba(255,106,0,0.15)),
+        url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=80');
+    }
+    .m-singapore {
+      background-image: linear-gradient(135deg, rgba(36,13,82,0.22), rgba(255,106,0,0.15)),
+        url('https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=900&q=80');
+    }
+    .m-vietnam {
+      background-image: linear-gradient(135deg, rgba(36,13,82,0.22), rgba(255,106,0,0.15)),
+        url('https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=900&q=80');
+    }
+    .m-langkawi {
+      background-image: linear-gradient(135deg, rgba(36,13,82,0.22), rgba(255,106,0,0.15)),
+        url('https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=900&q=80');
+    }
+    .m-thailand-combo {
+      background-image: linear-gradient(135deg, rgba(36,13,82,0.22), rgba(255,106,0,0.15)),
+        url('https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=80');
+    }
+
+    .pkg-body {
+      padding: 1.25rem 1.3rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    /* GREEN / AMBER STATUS BADGES */
+    .pkg-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: clamp(0.72rem, 1.95vw, 0.8rem);
+      font-weight: 800;
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      margin-bottom: 0.72rem;
+      width: fit-content;
+    }
+    .status-included {
+      background: var(--green-bg);
+      color: var(--green-text);
+      border: 1.5px solid var(--green-border);
+    }
+    .status-excluded {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border: 1.5px solid var(--amber-border);
+    }
+
+    .pkg-meta {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .pkg-body h3 {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.28;
+      margin-bottom: 0.85rem;
+    }
+
+    .pkg-list {
+      list-style: none;
+      display: grid;
+      gap: 0.45rem;
+      margin-bottom: 1.25rem;
+      flex: 1;
+    }
+    .pkg-list li {
+      font-size: 0.88rem;
+      color: #3b2d5c;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+    }
+    .pkg-list li::before {
+      content: "•";
+      color: var(--bullet);
+      font-weight: 900;
+      font-size: 1.1rem;
+      line-height: 1.05;
+    }
+
+    .pkg-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-top: 0.95rem;
+      border-top: 1px solid #f0e9fd;
+    }
+    .pkg-price .val {
+      display: block;
+      font-size: clamp(1.35rem, 3.5vw, 1.55rem);
+      font-weight: 900;
+      color: var(--purple-900);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    .pkg-price .lbl {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 500;
+      margin-top: 0.1rem;
+    }
+    .pkg-btn {
+      background: linear-gradient(135deg, #ff6a00, #ff9443);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 0.68rem 1.25rem;
+      border-radius: var(--radius-pill);
+      transition: .2s ease;
+      white-space: nowrap;
+      box-shadow: 0 8px 16px -6px rgba(255, 106, 0, 0.45);
+    }
+    .pkg-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    /* =========================================================
+       DESTINATION EXPLORER
+       ========================================================= */
+    .destination-section {
+      padding: clamp(3.4rem, 7vw, 5.8rem) 0;
+      background: #fff;
+      border-top: 1px solid #eee6fc;
+      border-bottom: 1px solid #eee6fc;
+    }
+    .destination-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 2rem;
+    }
+    .destination-card {
+      min-height: 270px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      color: #fff;
+      isolation: isolate;
+      box-shadow: 0 14px 32px rgba(52, 18, 122, 0.16);
+    }
+    .destination-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(36, 13, 82, 0.88) 0%, rgba(36, 13, 82, 0.05) 72%), var(--dest-image) center/cover;
+      z-index: -1;
+      transition: transform .65s cubic-bezier(.2,.8,.2,1);
+    }
+    .destination-card:hover::before {
+      transform: scale(1.08);
+    }
+    .destination-copy {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 20px;
+    }
+    .destination-copy span {
+      font-size: .72rem;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      color: #ffb36b;
+      font-weight: 800;
+    }
+    .destination-copy h3 {
+      font: 700 1.8rem 'Playfair Display', Georgia, serif;
+      margin: .2rem 0 .3rem;
+    }
+    .destination-copy p {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height .35s, opacity .35s;
+      font-size: .9rem;
+      color: rgba(255,255,255,0.92);
+    }
+    .destination-card:hover .destination-copy p,
+    .destination-card:focus-within .destination-copy p {
+      max-height: 70px;
+      opacity: 1;
+    }
+    .destination-copy a {
+      display: inline-flex;
+      margin-top: .55rem;
+      font-weight: 800;
+      font-size: .84rem;
+      color: #ffb36b;
+      border-bottom: 1px solid rgba(255, 179, 107, 0.65);
+    }
+
+    /* =========================================================
+       INCLUSIONS / JOURNEY BANNER
+       ========================================================= */
+    .journey-banner {
+      background:
+        radial-gradient(600px 300px at 88% 10%, rgba(255, 106, 0, 0.30), transparent 70%),
+        linear-gradient(130deg, #240d52 0%, #4819a8 65%, #6b2cff 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: clamp(1.5rem, 4vw, 2.6rem);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    @media (min-width: 840px) {
+      .journey-banner { grid-template-columns: 1.15fr 0.85fr; }
+    }
+    .journey-banner small {
+      color: #ffb36b;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-size: 0.76rem;
+    }
+    .journey-banner h3 {
+      font-size: clamp(1.45rem, 4vw, 2.2rem);
+      font-weight: 800;
+      margin: 0.4rem 0 0.65rem;
+      line-height: 1.16;
+    }
+    .journey-banner p {
+      font-size: 0.94rem;
+      color: rgba(255,255,255,0.90);
+      margin-bottom: 1.2rem;
+      max-width: 56ch;
+    }
+    .perks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 0.75rem;
+    }
+    .perk {
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 14px;
+      padding: 0.9rem 0.75rem;
+      text-align: center;
+    }
+    .perk strong {
+      display: block;
+      font-size: 0.96rem;
+      color: #ffb36b;
+      margin-bottom: 0.15rem;
+    }
+    .perk span {
+      font-size: 0.74rem;
+      opacity: 0.90;
+    }
+
+    /* =========================================================
+       ITINERARY HIGHLIGHTS
+       ========================================================= */
+    .itinerary-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.1rem;
+      margin-top: 1.5rem;
+    }
+    @media (min-width: 740px) {
+      .itinerary-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .itin-col {
+      background: #fff;
+      border-radius: 18px;
+      border: 1.5px solid var(--tile-border);
+      padding: 1.4rem;
+      box-shadow: var(--shadow-card);
+    }
+    .itin-col h4 {
+      display: inline-block;
+      background: var(--purple-100);
+      color: var(--purple-800);
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.3rem 0.85rem;
+      border-radius: var(--radius-pill);
+      margin-bottom: 0.85rem;
+    }
+    .itin-col ul {
+      list-style: none;
+      display: grid;
+      gap: 0.5rem;
+    }
+    .itin-col li {
+      font-size: 0.88rem;
+      color: #342559;
+      display: flex;
+      gap: 0.5rem;
+    }
+    .itin-col li strong {
+      color: var(--orange-500);
+      white-space: nowrap;
+    }
+
+    /* =========================================================
+       WHATSAPP FLOAT
+       ========================================================= */
+    .whatsapp-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      color: #fff;
+      padding: 13px 18px;
+      border-radius: var(--radius-pill);
+      font-weight: 800;
+      box-shadow: 0 12px 28px rgba(36, 13, 82, 0.28);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .whatsapp-float:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(36, 13, 82, 0.32);
+    }
+    .whatsapp-float .wa-icon {
+      width: 25px; height: 25px;
+      border: 2px solid rgba(255,255,255,0.92);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+    }
+
+    /* =========================================================
+       FOOTER
+       ========================================================= */
+    .site-footer {
+      margin-top: clamp(2.2rem, 5vw, 3.5rem);
+      background: var(--purple-950);
+      color: #fff;
+      border-top: 4px solid var(--orange-500);
+      padding: clamp(2rem, 5vw, 3.2rem) 0 1.5rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.6rem;
+      margin-bottom: 1.8rem;
+    }
+    @media (min-width: 840px) {
+      .footer-grid { grid-template-columns: 1.15fr 1.05fr 0.8fr; }
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.6rem;
+    }
+    .footer-brand .logo-ring {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      box-shadow: 0 0 0 2px rgba(255, 106, 0, 0.65);
+    }
+    .footer-brand strong {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: #fff;
+    }
+    .footer-grid p {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.78);
+    }
+    .footer-grid h4 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #ffb36b;
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-phone-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.72rem;
+    }
+    .footer-phone-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: linear-gradient(135deg, #ff6a00, #ff9443);
+      color: #fff !important;
+      padding: 0.78rem 1.25rem;
+      border-radius: var(--radius-pill);
+      font-weight: 900;
+      font-size: clamp(1.15rem, 2.9vw, 1.38rem);
+      letter-spacing: 0.02em;
+      box-shadow: 0 10px 22px -6px rgba(255, 106, 0, 0.58);
+      border: 2px solid rgba(255, 255, 255, 0.38);
+      width: fit-content;
+      transition: transform .2s ease, filter .2s ease;
+    }
+    .footer-phone-pill:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .footer-insta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-top: 0.85rem;
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      color: #fff !important;
+      padding: 0.7rem 1.1rem;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 22px -6px rgba(220, 39, 67, 0.55);
+      transition: transform .2s ease;
+      width: fit-content;
+    }
+    .footer-insta-btn:hover { transform: translateY(-2px); }
+
+    .footer-links {
+      display: grid;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.84);
+    }
+    .footer-links a:hover { color: #ffb36b; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.14);
+      padding-top: 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.68);
+    }
+
+    /* =========================================================
+       REVEAL ON SCROLL & RESPONSIVE RULES
+       ========================================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 760px) {
+      .hero { min-height: 570px; }
+      .destination-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .destination-card { min-height: 225px; }
+      .destination-copy { left: 15px; right: 15px; bottom: 15px; }
+      .destination-copy h3 { font-size: 1.45rem; }
+      .destination-copy p { max-height: 80px; opacity: 1; font-size: .78rem; }
+      .whatsapp-float { right: 14px; bottom: 14px; padding: 12px 15px; }
+      .whatsapp-float .wa-label { display: none; }
+    }
+    @media (max-width: 480px) {
+      .destination-grid { grid-template-columns: 1fr; }
+      .destination-card { min-height: 230px; }
+      .hero-stats { max-width: 100%; }
+      .hero { padding-block: 4rem 5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero::before { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .destination-card::before { transition: none; }
+      * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- INLINE SVG LOGO -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <g id="bloosky-mark">
+        <circle cx="50" cy="50" r="46" fill="#fff" stroke="#ff6a00" stroke-width="3.6"/>
+        <circle cx="50" cy="50" r="41.5" fill="#fff" stroke="#5b1bb8" stroke-width="2.2"/>
+        <text x="47" y="31" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="16" fill="#5b1bb8">Bloo</text>
+        <text x="27" y="70" text-anchor="middle" font-family="Georgia, serif" font-weight="900" font-size="37" fill="#ff6a00">S</text>
+        <text x="51" y="71" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="37" fill="#6b2cff">K</text>
+        <path d="M68 29 L84 56 L74 56 L74 67 L65 67 L65 56 L56 56 Z" fill="#ff6a00"/>
+        <path d="M80 19 L96 10 L93 18 L103 24 L98 27 L88 23 L83 25 Z" fill="#ff6a00"/>
+        <circle cx="94" cy="13" r="2.2" fill="#ff6a00"/>
+        <text x="47" y="88" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="13" fill="#5b1bb8">Tours</text>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- TOP RIBBON -->
+  <div class="ribbon">
+    <div class="container">
+      <span>🌏 Official Travel Partner · Southeast Asia &amp; Middle East Specialists</span>
+      <a href="tel:+919844840404" class="ribbon-call">
+        📞 Call Us: <strong>98448 40404 / 98448 40405</strong>
+      </a>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container">
+      <a href="#" class="brand">
+        <div class="brand-logo-wrap">
+          <svg viewBox="0 0 100 100" role="img" aria-label="Bloosky Tours"><use href="#bloosky-mark"/></svg>
+        </div>
+        <div class="brand-text">
+          <strong>Bloosky Tours</strong>
+          <span>Dream · Explore · Experience</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#packages" class="desk">Packages</a>
+        <a href="#destinations" class="desk">Destinations</a>
+        <a href="#inclusions" class="desk">Inclusions</a>
+        <a href="#itinerary" class="desk">Itinerary</a>
+        <a href="https://instagram.com/blooskytours?utm_source=qr&fqnt=MTJ1Mzkxb2Jsc3J3NQ=="
+           target="_blank" rel="noopener" class="insta-btn" onclick="openInstagram(event)">
+          📸 Instagram
+        </a>
+        <div class="nav-phones">
+          <a href="tel:+919844840404" class="nav-cta">
+            📞 <span class="desk-num">98448 40404</span>
+          </a>
+          <a href="tel:+919844840405" class="nav-cta">
+            📞 <span class="desk-num">98448 40405</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="hero-plane" aria-hidden="true">✈</span>
+    <div class="container hero-inner">
+      <span class="hero-pill">✨ Best in Travel · 2025–26 Collection</span>
+      <h1>Your Next Great Journey,<br><span class="grad">Curated by Bloosky</span></h1>
+      <p class="hero-rotator-line">Your next escape could be <span class="hero-destination" id="heroDestination">Thailand</span>.</p>
+      <p>From Dubai’s golden skylines and Thailand’s temples to Bali’s volcanic lakes and Vietnam’s emerald bays — every trip is built with flights, visas, stays and Indian meals included.</p>
+      <div class="hero-actions">
+        <a href="#packages" class="btn btn-orange">Explore Packages →</a>
+        <a href="tel:+919844840404" class="btn btn-outline-white">📞 Talk to an Expert</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong>8+</strong><span>Curated Tours</span></div>
+        <div class="hero-stat"><strong>4.9★</strong><span>Traveler Rating</span></div>
+        <div class="hero-stat"><strong>24/7</strong><span>Support</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKAGES SECTION -->
+  <section class="section" id="packages">
+    <div class="container">
+
+      <!-- BIG PHONE CONNECTION BANNER -->
+      <div class="phone-banner-wrap">
+        <div class="phone-banner">
+          <div class="phone-banner-left">
+            <small>📞 Direct Travel Desk · Actual Connection to Us</small>
+            <h3>Call Bloosky Tours to Book Instantly</h3>
+            <p>Speak directly with our travel experts for custom itineraries, group discounts &amp; instant package confirmation.</p>
+          </div>
+          <div class="phone-links">
+            <a href="tel:+919844840404" class="big-phone-btn">
+              <span class="phone-icon">📞</span> 98448 40404
+            </a>
+            <a href="tel:+919844840405" class="big-phone-btn">
+              <span class="phone-icon">📞</span> 98448 40405
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <span class="eyebrow">Featured Tour Packages</span>
+        <h2>Our Favorite Trips</h2>
+        <p>Best-selling Malaysia &amp; Thailand, Dubai, KL &amp; Singapore and the Malaysia &amp; Thailand Land Package include <strong>Visa + Flights + Travel Insurance</strong>. Remaining packages exclude these items.</p>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All Packages</button>
+        <button class="filter-btn" data-filter="included">✈ Visa + Flights Included</button>
+        <button class="filter-btn" data-filter="malaysia">🇲🇾 Malaysia</button>
+        <button class="filter-btn" data-filter="thailand">🇹🇭 Thailand</button>
+        <button class="filter-btn" data-filter="dubai">🇦🇪 Dubai</button>
+        <button class="filter-btn" data-filter="singapore">🇸🇬 Singapore</button>
+        <button class="filter-btn" data-filter="bali">🇮🇩 Bali</button>
+        <button class="filter-btn" data-filter="vietnam">🇻🇳 Vietnam</button>
+      </div>
+
+      <div class="packages-grid">
+
+        <!-- 1. MALAYSIA & THAILAND ALL-INCLUSIVE -->
+        <article class="pkg-card best-seller" data-cat="malaysia thailand included">
+          <div class="pkg-media m-malaysia-thailand">
+            <span class="pkg-days">6N / 7D</span>
+            <span class="pkg-badge">🔥 Best Seller</span>
+          </div>
+          <div class="pkg-body">
+            <span class="pkg-status status-included">✅ Visa + Flights + Travel Insurance Included</span>
+            <div class="pkg-meta">6 nights / 7 days · Malaysia &amp; Thailand</div>
+            <h3>Unforgettable Malaysia &amp; Thailand Adventure</h3>
+            <ul class="pkg-list">
+              <li>Petronas Twin Towers, Batu Caves &amp; Genting Highlands</li>
+              <li>Pattaya Coral Island speedboat &amp; snorkeling</li>
+              <li>Safari World &amp; Marine Park + Chao Phraya Dinner Cruise</li>
+              <li>All meals, 3★ hotels &amp; private transfers</li>
+            </ul>
+            <div class="pkg-foot">
+              <div class="pkg-price">
+                <span class="val">₹1,44,645</span>
+                <span class="lbl">per person</span>
+              </div>
+              <a href="tel:+919844840404" class="pkg-btn">Enquire</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. DUBAI -->
+        <article class="pkg-card best-seller" data-cat="dubai included">
+          <div class="pkg-media m-dubai">
+            <span class="pkg-days">4N / 5D</span>
+            <span class="pkg-badge">🔥 Best Seller</span>
+          </div>
+          <div class="pkg-body">
+            <span class="pkg-status status-included">✅ Visa + Flights + Travel Insurance Included</span>
+            <div class="pkg-meta">4 nights / 5 days · Dubai</div>
+            <h3>Dream. Explore. Experience. Dubai</h3>
+            <ul class="pkg-list">
+              <li>Burj Khalifa 124th floor (Non-Prime) entry</li>
+              <li>Desert Safari with BBQ dinner</li>
+              <li>Marina Dhow Cruise &amp; AYA Universe</li>
+              <li>Abu Dhabi Grand Mosque &amp; Museum of the Future</li>
+            </ul>
+            <div class="pkg-foot">
+              <div class="pkg-price">
+                <span class="val">₹98,500</span>
+                <span class="lbl">per person</span>
+              </div>
+              <a href="tel:+919844840404" class="pkg-btn">Enquire</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. KL & SINGAPORE -->
+        <article class="pkg-card" data-cat="malaysia singapore included">
+          <div class="pkg-media m-klsg">
+            <span class="pkg-days">6N / 7D</span>
+            <span class="pkg-badge">All-Inclusive</span>
+          </div>
+          <div class="pkg-body">
+            <span class="pkg-status status-included">✅ Visa + Flights + Travel Insurance Included</span>
+            <div class="pkg-meta">6 nights / 7 days · Malaysia &amp; Singapore</div>
+            <h3>Unforgettable Kuala Lumpur &amp; Singapore</h3>
+            <ul class="pkg-list">
+              <li>Genting Highlands &amp; Batu Caves</li>
+              <li>Universal Studios Singapore</li>
+              <li>Gardens by the Bay &amp; Marina Bay SkyPark</li>
+              <li>Sentosa Cable Car &amp; River Cruise</li>
+            </ul>
+            <div class="pkg-foot">
+              <div class="pkg-price">
+                <span class="val">₹1,44,645</span>
+                <span class="lbl">per person</span>
+              </div>
+              <a href="tel:+919844840404" class="pkg-btn">Enquire</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. AMAZING MALAYSIA -->
+        <article class="pkg-card" data-cat="malaysia">
+          <div class="pkg-media m-malaysia">
+            <span class="pkg-days">3N / 4D</span>
+            <span class="pkg-badge">Premium</span>
+          </div>
+          <div class="pkg-body">
+            <span class="pkg-status status-included">✅ Visa + Flights + Travel Insurance Included</span>
+            <div class="pkg-meta">3 nights / 4 days · Malaysia</div>
+            <h3>Amazing Malaysia Tour Package</h3>
+            <ul class="pkg-list">
+              <li>Sunway Lagoon Theme Park</li>
+              <li>Genting Skyway Cable Car</li>
+              <li>KL City Tour &amp; Twin Towers</li>
+              <li>All meals &amp; transfers included</li>
+            </ul>
+            <div class="pkg-foot">
+              <div class="pkg-price">
+                <span class="val">₹62,500</span>
+                <span class="lbl">per person</span>
+              </div>
+              <a href="tel:+919844840404" class="pkg-btn">Enquire</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. VIETNAM -->
+        <article class="pkg-card" data-cat="vietnam">
+          <div class="pkg-media m-vietnam">
+            <span class="pkg-days">9N / 10D</span>
+            <span class="pkg-badge">10-Day Adventure</span>
+          </div>
+          <div class="pkg-body">
+            <span class="pkg-status status-included">✅ Visa + Flights + Travel Insurance Included</span>
+            <div class="pkg-meta">9 nights / 10 days · Vietnam</div>
+            <h3>Unforgettable Vietnam Adventure</h3>
+            <ul class="pkg-list">
+              <li>Hanoi, Halong Bay, Da Nang, Phu Quoc</li>
+              <li>Golden Bridge &amp; Ba Na Hills</li>
+              <li>VinWonders &amp; Safari</li>
+              <li>4-Island hopping &amp; Cable Car</li>
+            </ul>
+            <div class="pkg-foot">
+              <div class="pkg-price">
+                <span class="val">₹1,33,899</span>
+                <span class="lbl">per person</span>
+              </div>
+              <a href="tel:+919844840404" class="pkg-btn">Enquire</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. MALAYSIA & THAILAND LAND PACKAGE -->
+        <article class="pkg-card" data-cat="malaysia thailand included">
+          <div class="pkg-media m-thailand-combo">
+            <span class="pkg-days">6N / 7D</span>
+            <span class="pkg-badge">Combo</span>
+          </div>
+          <div class="pkg-body">
+            <span class="pkg-status status-included">✅ Visa + Flights + Travel Insurance Included</span>
+            <div class="pkg-meta">6 nights / 7 days · Malaysia &amp; Thailand</div>
+            <h3>Malaysia &amp; Thailand Land Package</h3>
+            <ul class="pkg-list">
+              <li>KL City &amp; Petronas Towers</li>
+              <li>Pattaya Coral Island</li>
+              <li>Safari World &amp; Marine Park</li>
+              <li>Chao Phraya Dinner Cruise</li>
+            </ul>
+            <div class="pkg-foot">
+              <div class="pkg-price">
+                <span class="val">₹1,02,485</span>
+                <span class="lbl">per person</span>
+              </div>
+              <a href="tel:+919844840404" class="pkg-btn">Enquire</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7. SINGAPORE -->
+        <article class="pkg-card" data-cat="singapore">
+          <div class="pkg-media m-singapore">
+            <span class="pkg-days">4N / 5D</span>
+            <span class="pkg-badge">Family Favourite</span>
+          </div>
+          <div class="pkg-body">
+            <span class="pkg-status status-excluded">⚠️ Excludes Visa, Flights &amp; Travel Insurance</span>
+            <div class="pkg-meta">4 nights / 5 days · Singapore</div>
+            <h3>Unforgettable Singapore Adventure</h3>
+            <ul class="pkg-list">
+              <li>Universal Studios &amp; Night Safari</li>
+              <li>Gardens by the Bay + SkyPark</li>
+              <li>Sentosa Cable Car &amp; River Cruise</li>
+              <li>Wings of Time show</li>
+            </ul>
+            <div class="pkg-foot">
+              <div class="pkg-price">
+                <span class="val">₹56,645</span>
+                <span class="lbl">per person</span>
+              </div>
+              <a href="tel:+919844840404" class="pkg-btn">Enquire</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8. BALI -->
+        <article class="pkg-card" data-cat="bali">
+          <div class="pkg-media m-bali">
+            <span class="pkg-days">5 Days</span>
+            <span class="pkg-badge">Private Tour</span>
+          </div>
+          <div class="pkg-body">
+            <span class="pkg-status status-excluded">⚠️ Excludes Visa, Flights &amp; Travel Insurance</span>
+            <div class="pkg-meta">5 days · Bali · Private van</div>
+            <h3>5-Day Bali Itinerary</h3>
+            <ul class="pkg-list">
+              <li>Kintamani Volcano &amp; Ubud</li>
+              <li>West Nusa Penida Island Tour</li>
+              <li>Uluwatu &amp; Kecak Fire Dance</li>
+              <li>Water sports &amp; lake temple</li>
+            </ul>
+            <div class="pkg-foot">
+              <div class="pkg-price">
+                <span class="val">₹56,645</span>
+                <span class="lbl">per person</span>
+              </div>
+              <a href="tel:+919844840404" class="pkg-btn">Enquire</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 9. MALAYSIA & LANGKAWI -->
+        <article class="pkg-card" data-cat="malaysia">
+          <div class="pkg-media m-langkawi">
+            <span class="pkg-days">4N / 5D</span>
+            <span class="pkg-badge">Island Escape</span>
+          </div>
+          <div class="pkg-body">
+            <span class="pkg-status status-excluded">⚠️ Excludes Visa, Flights &amp; Travel Insurance</span>
+            <div class="pkg-meta">4 nights / 5 days · Malaysia &amp; Langkawi</div>
+            <h3>Malaysia &amp; Langkawi Adventure</h3>
+            <ul class="pkg-list">
+              <li>Langkawi Sky Bridge &amp; Cable Car</li>
+              <li>Island Hopping Tour</li>
+              <li>Batu Caves &amp; Genting Highlands</li>
+              <li>KL City Tour</li>
+            </ul>
+            <div class="pkg-foot">
+              <div class="pkg-price">
+                <span class="val">₹48,500</span>
+                <span class="lbl">per person</span>
+              </div>
+              <a href="tel:+919844840404" class="pkg-btn">Enquire</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- DESTINATION EXPLORER -->
+  <section class="destination-section" id="destinations">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Find your next escape</span>
+        <h2>Explore Destinations</h2>
+        <p>From vibrant city breaks to island escapes, discover a destination that feels like you.</p>
+      </div>
+      <div class="destination-grid">
+        <article class="destination-card reveal" style="--dest-image:url('https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=900&q=85')">
+          <div class="destination-copy">
+            <span>Southeast Asia</span>
+            <h3>Thailand</h3>
+            <p>Island days, lively markets and unforgettable city experiences.</p>
+            <a href="#packages">Explore packages →</a>
+          </div>
+        </article>
+        <article class="destination-card reveal" style="--dest-image:url('https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=900&q=85')">
+          <div class="destination-copy">
+            <span>Island escape</span>
+            <h3>Bali</h3>
+            <p>Temple sunsets, lush landscapes and tropical coastlines.</p>
+            <a href="#packages">Explore packages →</a>
+          </div>
+        </article>
+        <article class="destination-card reveal" style="--dest-image:url('https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=900&q=85')">
+          <div class="destination-copy">
+            <span>Culture &amp; coast</span>
+            <h3>Vietnam</h3>
+            <p>Emerald bays, heritage towns and dramatic scenery.</p>
+            <a href="#packages">Explore packages →</a>
+          </div>
+        </article>
+        <article class="destination-card reveal" style="--dest-image:url('https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=900&q=85')">
+          <div class="destination-copy">
+            <span>City &amp; nature</span>
+            <h3>Malaysia</h3>
+            <p>Iconic skylines, highland views and family attractions.</p>
+            <a href="#packages">Explore packages →</a>
+          </div>
+        </article>
+        <article class="destination-card reveal" style="--dest-image:url('https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=900&q=85')">
+          <div class="destination-copy">
+            <span>Urban discovery</span>
+            <h3>Singapore</h3>
+            <p>Garden wonders, waterfront evenings and world-class fun.</p>
+            <a href="#packages">Explore packages →</a>
+          </div>
+        </article>
+        <article class="destination-card reveal" style="--dest-image:url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=85')">
+          <div class="destination-copy">
+            <span>Luxury &amp; wonder</span>
+            <h3>Dubai</h3>
+            <p>Sky-high landmarks, desert adventures and spectacular nights.</p>
+            <a href="#packages">Explore packages →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- INCLUSIONS / JOURNEY BANNER -->
+  <section class="section" id="inclusions" style="padding-top:0;">
+    <div class="container">
+      <div class="journey-banner">
+        <div>
+          <small>Explore Our Hallmark Experience</small>
+          <h3>Effortless, Worry-Free Travel — Every Detail Handled</h3>
+          <p><strong>Featured packages</strong> (Malaysia &amp; Thailand, Dubai, KL &amp; Singapore, and Malaysia &amp; Thailand Land Package) include flights, visa &amp; travel insurance. <strong>Other packages</strong> cover hotels, meals, transfers &amp; sightseeing.</p>
+          <a href="tel:+919844840404" class="btn btn-orange">📞 Plan My Trip</a>
+        </div>
+        <div class="perks-grid">
+          <div class="perk"><strong>✈ Flights + Visa</strong><span>Included on featured tours</span></div>
+          <div class="perk"><strong>🛡 Travel Insurance</strong><span>Coverage on featured packages</span></div>
+          <div class="perk"><strong>🚐 Private Transfers</strong><span>AC vehicles &amp; drivers</span></div>
+          <div class="perk"><strong>🍛 Indian Meals</strong><span>Veg &amp; Non-Veg plans</span></div>
+        </div>
+      </div>
+
+      <!-- ITINERARY HIGHLIGHTS -->
+      <div class="itinerary-grid" id="itinerary">
+        <div class="itin-col">
+          <h4>Highlights: Malaysia</h4>
+          <ul>
+            <li><strong>Day 1:</strong> KL Arrival · King’s Palace · Petronas Twin Towers · Putrajaya</li>
+            <li><strong>Day 2:</strong> Batu Caves · Genting Highlands · Chin Swee Temple</li>
+            <li><strong>Transfers:</strong> Private vehicle sightseeing throughout</li>
+          </ul>
+        </div>
+        <div class="itin-col">
+          <h4>Highlights: Thailand</h4>
+          <ul>
+            <li><strong>Day 3:</strong> Transfer to Pattaya · Coral Island speedboat &amp; snorkeling</li>
+            <li><strong>Day 4–5:</strong> Golden &amp; Marble Buddha · Chao Phraya Dinner Cruise</li>
+            <li><strong>Day 6–7:</strong> Safari World &amp; Marine Park · Shopping &amp; departure</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <a class="whatsapp-float" href="https://wa.me/919844840404?text=Hi%20Bloosky%20Tours%2C%20I%27m%20interested%20in%20your%20international%20holiday%20packages." target="_blank" rel="noopener" aria-label="Chat with Bloosky Tours on WhatsApp">
+    <span class="wa-icon">✆</span><span class="wa-label">Chat on WhatsApp</span>
+  </a>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <div class="logo-ring">
+              <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#bloosky-mark"/></svg>
+            </div>
+            <strong>Bloosky Tours</strong>
+          </div>
+          <p>Dream. Explore. Experience. Your trusted travel partner for Southeast Asia, Bali, Dubai and beyond — with personal care and transparent pricing.</p>
+
+          <a href="https://instagram.com/blooskytours?utm_source=qr&fqnt=MTJ1Mzkxb2Jsc3J3NQ=="
+             target="_blank" rel="noopener" class="footer-insta-btn" onclick="openInstagram(event)">
+            📸 Follow @blooskytours on Instagram
+          </a>
+        </div>
+
+        <div class="footer-phones">
+          <h4>📞 Direct Connection · Call Us</h4>
+          <div class="footer-phone-stack">
+            <a href="tel:+919844840404" class="footer-phone-pill">📞 98448 40404</a>
+            <a href="tel:+919844840405" class="footer-phone-pill">📞 98448 40405</a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <div class="footer-links">
+            <a href="#packages">Tour Packages</a>
+            <a href="#inclusions">Inclusions &amp; Perks</a>
+            <a href="#itinerary">Itinerary Highlights</a>
+            <a href="tel:+919844840404">Call an Expert</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Bloosky Tours. All rights reserved.</span>
+        <span>⭐ Experience Luxury · 📸 Unforgettable Memories · 🌍 World-Class Destination</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Package filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.pkg-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          const cats = (card.dataset.cat || '').split(' ');
+          if (filter === 'all' || cats.includes(filter)) {
+            card.classList.remove('hide');
+          } else {
+            card.classList.add('hide');
+          }
+        });
+      });
+    });
+
+    // Reveal-on-scroll effects
+    const revealItems = document.querySelectorAll('.reveal, .pkg-card, .phone-banner, .journey-banner, .itinerary-grid');
+    revealItems.forEach(el => el.classList.add('reveal'));
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach(el => revealObserver.observe(el));
+    } else {
+      revealItems.forEach(el => el.classList.add('is-visible'));
+    }
+
+    // Rotating destination name in the hero
+    const heroDestination = document.getElementById('heroDestination');
+    if (heroDestination && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const destinations = ['Thailand', 'Bali', 'Vietnam', 'Dubai', 'Singapore'];
+      let destinationIndex = 0;
+      window.setInterval(() => {
+        heroDestination.animate(
+          [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(8px)' }],
+          { duration: 220, fill: 'forwards' }
+        ).onfinish = () => {
+          destinationIndex = (destinationIndex + 1) % destinations.length;
+          heroDestination.textContent = destinations[destinationIndex];
+          heroDestination.animate(
+            [{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'translateY(0)' }],
+            { duration: 280, fill: 'forwards' }
+          );
+        };
+      }, 2600);
+    }
+
+    // Deep-link directly to Instagram app on mobile, fallback to web
+    function openInstagram(e) {
+      const webUrl = "https://instagram.com/blooskytours?utm_source=qr&fqnt=MTJ1Mzkxb2Jsc3J3NQ==";
+      const appUrl = "instagram://user?username=blooskytours";
+      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+      if (isMobile) {
+        e.preventDefault();
+        const now = Date.now();
+        window.location.href = appUrl;
+        setTimeout(() => {
+          if (Date.now() - now < 1500) {
+            window.open(webUrl, '_blank', 'noopener');
+          }
+        }, 1200);
+      }
+    }
+  </script>
+</body>
+</html>
