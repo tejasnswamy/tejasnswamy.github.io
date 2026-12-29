@@ -18,7 +18,6 @@
     }
 
     :root {
-      /* Bloosky Logo Purple Theme */
       --purple-950: #240d52;
       --purple-900: #34127a;
       --purple-800: #4819a8;
@@ -28,13 +27,11 @@
       --purple-100: #f1ebff;
       --purple-50: #faf7ff;
 
-      /* Bloosky Logo Orange Theme */
       --orange-600: #e05500;
       --orange-500: #ff6a00;
       --orange-400: #ff9248;
       --orange-100: #fff2e8;
 
-      /* Neutral / Page Tokens */
       --tile-bg: #ffffff;
       --tile-border: #e9e1fa;
       --page-bg: #faf7ff;
@@ -42,7 +39,6 @@
       --muted: #62567d;
       --bullet: #ff6a00;
 
-      /* Status Colors */
       --green-bg: #e8f7ee;
       --green-text: #0e6830;
       --green-border: #bce6cc;
@@ -94,7 +90,7 @@
     }
 
     /* =========================================================
-       ANIMATIONS (Preserved)
+       ANIMATIONS
        ========================================================= */
     @keyframes flyAcross {
       0%, 100% { transform: translate(0, 0) rotate(-8deg); }
@@ -119,7 +115,7 @@
     }
 
     /* =========================================================
-       TOP RIBBON (Purple + Orange Logo Gradient)
+       TOP RIBBON
        ========================================================= */
     .ribbon {
       background: linear-gradient(90deg, #34127a 0%, #6b2cff 50%, #ff6a00 100%);
@@ -133,7 +129,7 @@
       flex-wrap: wrap;
       justify-content: center;
       align-items: center;
-      gap: 0.45rem 2rem;
+      gap: 0.45rem 1.6rem;
       text-align: center;
     }
     .ribbon-call {
@@ -150,6 +146,16 @@
       letter-spacing: 0.02em;
       text-shadow: 0 0 14px rgba(255, 224, 138, 0.45);
     }
+    .ribbon-mail {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 700;
+      color: #fff;
+      border-bottom: 1px dashed rgba(255,255,255,0.55);
+      padding-bottom: 1px;
+    }
+    .ribbon-mail:hover { color: #ffe08a; border-bottom-color: #ffe08a; }
 
     /* =========================================================
        NAVBAR
@@ -179,16 +185,22 @@
       gap: 0.75rem;
     }
     .brand-logo-wrap {
-      width: clamp(48px, 7.5vw, 64px);
-      height: clamp(48px, 7.5vw, 64px);
+      width: clamp(50px, 7.8vw, 66px);
+      height: clamp(50px, 7.8vw, 66px);
       border-radius: 50%;
       background: #fff;
       display: grid;
       place-items: center;
       box-shadow: 0 3px 12px rgba(107, 44, 255, 0.18), 0 0 0 2px rgba(255, 106, 0, 0.45);
       flex-shrink: 0;
+      overflow: hidden;
+      padding: 2px;
     }
-    .brand-logo-wrap svg { width: 94%; height: auto; }
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
 
     .brand-text strong {
       display: block;
@@ -265,7 +277,7 @@
     @media (min-width: 1180px) { .nav-cta .desk-num { display: inline; } }
 
     /* =========================================================
-       HERO (Vibrant Purple + Orange Sunset Beach Glow)
+       HERO
        ========================================================= */
     .hero {
       position: relative;
@@ -432,7 +444,7 @@
     }
 
     /* =========================================================
-       BIG PHONE BANNER (Rich Purple + Orange Glow)
+       BIG PHONE BANNER
        ========================================================= */
     .phone-banner-wrap { margin-bottom: 1.6rem; }
     .phone-banner {
@@ -488,6 +500,18 @@
       font-size: clamp(0.84rem, 2.1vw, 0.95rem);
       color: rgba(255,255,255,0.88);
     }
+    .phone-banner-mail {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.7rem;
+      color: #ffe08a;
+      font-weight: 800;
+      font-size: clamp(0.82rem, 2vw, 0.94rem);
+      border-bottom: 1px dashed rgba(255, 224, 138, 0.6);
+      padding-bottom: 2px;
+    }
+    .phone-banner-mail:hover { color: #fff; border-bottom-color: #fff; }
 
     .phone-links {
       position: relative;
@@ -663,7 +687,6 @@
       letter-spacing: 0.03em;
     }
 
-    /* Realistic Photography */
     .m-malaysia-thailand {
       background-image: linear-gradient(135deg, rgba(36,13,82,0.22), rgba(255,106,0,0.18)),
         url('https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80');
@@ -708,7 +731,6 @@
       flex: 1;
     }
 
-    /* GREEN / AMBER STATUS BADGES */
     .pkg-status {
       display: inline-flex;
       align-items: center;
@@ -1046,13 +1068,19 @@
       margin-bottom: 0.6rem;
     }
     .footer-brand .logo-ring {
-      width: 56px; height: 56px;
+      width: 58px; height: 58px;
       border-radius: 50%;
       background: #fff;
       display: grid;
       place-items: center;
       overflow: hidden;
       box-shadow: 0 0 0 2px rgba(255, 106, 0, 0.65);
+      padding: 2px;
+    }
+    .footer-brand .logo-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
     .footer-brand strong {
       font-size: 1.3rem;
@@ -1095,6 +1123,28 @@
     .footer-phone-pill:hover {
       transform: translateY(-2px);
       filter: brightness(1.06);
+    }
+
+    .footer-mail-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 0.15rem;
+      background: rgba(255,255,255,0.12);
+      border: 1.5px solid rgba(255, 224, 138, 0.55);
+      color: #ffe08a !important;
+      padding: 0.68rem 1.15rem;
+      border-radius: var(--radius-pill);
+      font-weight: 800;
+      font-size: clamp(0.88rem, 2.2vw, 1rem);
+      width: fit-content;
+      transition: transform .2s ease, background .2s ease;
+      word-break: break-all;
+    }
+    .footer-mail-pill:hover {
+      transform: translateY(-2px);
+      background: rgba(255,255,255,0.20);
+      color: #fff !important;
     }
 
     .footer-insta-btn {
@@ -1172,29 +1222,15 @@
 </head>
 <body>
 
-  <!-- INLINE SVG LOGO -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <g id="bloosky-mark">
-        <circle cx="50" cy="50" r="46" fill="#fff" stroke="#ff6a00" stroke-width="3.6"/>
-        <circle cx="50" cy="50" r="41.5" fill="#fff" stroke="#5b1bb8" stroke-width="2.2"/>
-        <text x="47" y="31" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="16" fill="#5b1bb8">Bloo</text>
-        <text x="27" y="70" text-anchor="middle" font-family="Georgia, serif" font-weight="900" font-size="37" fill="#ff6a00">S</text>
-        <text x="51" y="71" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="37" fill="#6b2cff">K</text>
-        <path d="M68 29 L84 56 L74 56 L74 67 L65 67 L65 56 L56 56 Z" fill="#ff6a00"/>
-        <path d="M80 19 L96 10 L93 18 L103 24 L98 27 L88 23 L83 25 Z" fill="#ff6a00"/>
-        <circle cx="94" cy="13" r="2.2" fill="#ff6a00"/>
-        <text x="47" y="88" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="13" fill="#5b1bb8">Tours</text>
-      </g>
-    </defs>
-  </svg>
-
   <!-- TOP RIBBON -->
   <div class="ribbon">
     <div class="container">
       <span>🌏 Official Travel Partner · Southeast Asia &amp; Middle East Specialists</span>
       <a href="tel:+919844840404" class="ribbon-call">
         📞 Call Us: <strong>98448 40404 / 98448 40405</strong>
+      </a>
+      <a href="mailto:admin@blooskytours.co.in" class="ribbon-mail">
+        ✉ admin@blooskytours.co.in
       </a>
     </div>
   </div>
@@ -1204,7 +1240,7 @@
     <div class="container">
       <a href="#" class="brand">
         <div class="brand-logo-wrap">
-          <svg viewBox="0 0 100 100" role="img" aria-label="Bloosky Tours"><use href="#bloosky-mark"/></svg>
+          <img src="bloosky-logo.png" alt="Bloosky Tours Logo">
         </div>
         <div class="brand-text">
           <strong>Bloosky Tours</strong>
@@ -1263,6 +1299,9 @@
             <small>📞 Direct Travel Desk · Actual Connection to Us</small>
             <h3>Call Bloosky Tours to Book Instantly</h3>
             <p>Speak directly with our travel experts for custom itineraries, group discounts &amp; instant package confirmation.</p>
+            <a href="mailto:admin@blooskytours.co.in" class="phone-banner-mail">
+              ✉ admin@blooskytours.co.in
+            </a>
           </div>
           <div class="phone-links">
             <a href="tel:+919844840404" class="big-phone-btn">
@@ -1646,7 +1685,7 @@
         <div>
           <div class="footer-brand">
             <div class="logo-ring">
-              <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#bloosky-mark"/></svg>
+              <img src="bloosky-logo.png" alt="Bloosky Tours Logo">
             </div>
             <strong>Bloosky Tours</strong>
           </div>
@@ -1663,6 +1702,7 @@
           <div class="footer-phone-stack">
             <a href="tel:+919844840404" class="footer-phone-pill">📞 98448 40404</a>
             <a href="tel:+919844840405" class="footer-phone-pill">📞 98448 40405</a>
+            <a href="mailto:admin@blooskytours.co.in" class="footer-mail-pill">✉ admin@blooskytours.co.in</a>
           </div>
         </div>
 
@@ -1672,6 +1712,7 @@
             <a href="#packages">Tour Packages</a>
             <a href="#inclusions">Inclusions &amp; Perks</a>
             <a href="#itinerary">Itinerary Highlights</a>
+            <a href="mailto:admin@blooskytours.co.in">Email Us</a>
             <a href="tel:+919844840404">Call an Expert</a>
           </div>
         </div>
